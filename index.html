@@ -26,12 +26,10 @@ html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--white);font-family:var(--font-main);overflow-x:hidden}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
-
-/* SCROLLBAR */
 ::-webkit-scrollbar{width:2px}
 ::-webkit-scrollbar-thumb{background:var(--green)}
 
-/* ── NAV ── */
+/* NAV */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
@@ -45,384 +43,141 @@ nav{
 .nav-links a{font-size:0.8rem;color:var(--muted);letter-spacing:0.04em;transition:color .2s}
 .nav-links a:hover{color:var(--white)}
 .nav-right{display:flex;gap:10px;align-items:center}
-.btn-ghost{
-  font-size:0.78rem;padding:7px 18px;border:1px solid #333;border-radius:4px;
-  color:var(--white);background:transparent;cursor:pointer;transition:all .2s;
-}
+.btn-ghost{font-size:0.78rem;padding:7px 18px;border:1px solid #333;border-radius:4px;color:var(--white);background:transparent;cursor:pointer;transition:all .2s}
 .btn-ghost:hover{border-color:var(--green);color:var(--green)}
-.btn-fill{
-  font-size:0.78rem;padding:7px 18px;border:none;border-radius:4px;
-  background:var(--green);color:#000;font-weight:600;cursor:pointer;transition:all .2s;
-}
+.btn-fill{font-size:0.78rem;padding:7px 18px;border:none;border-radius:4px;background:var(--green);color:#000;font-weight:600;cursor:pointer;transition:all .2s}
 .btn-fill:hover{background:#5fffaa}
 .nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;padding:4px}
 .nav-mobile-btn span{display:block;width:20px;height:1.5px;background:var(--white);margin:4px 0;transition:.3s}
 
-/* ── HERO ── */
-#hero{
-  min-height:100vh;
-  padding:130px 48px 60px;
-  display:flex;flex-direction:column;justify-content:center;
-  position:relative;overflow:hidden;
-}
-/* subtle dot grid */
-#hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:radial-gradient(circle,#1f1f1f 1px,transparent 1px);
-  background-size:28px 28px;
-  opacity:.5;pointer-events:none;
-}
-.hero-inner{
-  display:grid;grid-template-columns:1fr auto;
-  align-items:center;gap:40px;position:relative;z-index:1;
-  max-width:1200px;margin:0 auto;width:100%;
-}
-.hero-left{}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--green);color:#000;
-  font-size:0.72rem;font-weight:700;letter-spacing:0.08em;
-  padding:5px 14px;border-radius:40px;margin-bottom:26px;
-  text-transform:uppercase;
-}
-.hero-h1{
-  font-family:var(--font-serif);
-  font-size:clamp(3rem,6vw,5.5rem);
-  line-height:1.0;
-  letter-spacing:-2px;
-  margin-bottom:30px;
-}
+/* HERO */
+#hero{min-height:100vh;padding:130px 48px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#1f1f1f 1px,transparent 1px);background-size:28px 28px;opacity:.5;pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#000;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;padding:5px 14px;border-radius:40px;margin-bottom:26px;text-transform:uppercase}
+.hero-h1{font-family:var(--font-serif);font-size:clamp(3rem,6vw,5.5rem);line-height:1.0;letter-spacing:-2px;margin-bottom:30px}
 .hero-h1 em{font-style:italic;color:var(--green)}
-.hero-sub{
-  font-size:0.93rem;color:var(--muted);line-height:1.75;
-  max-width:440px;margin-bottom:36px;font-weight:300;
-}
+.hero-sub{font-size:0.93rem;color:var(--muted);line-height:1.75;max-width:440px;margin-bottom:36px;font-weight:300}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:50px}
-.h-btn-green{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--green);color:#000;
-  font-weight:700;font-size:0.85rem;
-  padding:12px 26px;border-radius:5px;
-  transition:all .25s;border:none;cursor:pointer;
-}
+.h-btn-green{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#000;font-weight:700;font-size:0.85rem;padding:12px 26px;border-radius:5px;transition:all .25s;border:none;cursor:pointer}
 .h-btn-green:hover{background:#5fffaa;transform:translateY(-2px)}
-.h-btn-outline{
-  display:inline-flex;align-items:center;gap:6px;
-  background:transparent;color:var(--white);
-  font-weight:500;font-size:0.85rem;
-  padding:12px 26px;border-radius:5px;
-  border:1px solid #333;
-  transition:all .25s;cursor:pointer;
-}
+.h-btn-outline{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--white);font-weight:500;font-size:0.85rem;padding:12px 26px;border-radius:5px;border:1px solid #333;transition:all .25s;cursor:pointer}
 .h-btn-outline:hover{border-color:var(--white);transform:translateY(-2px)}
-.hero-contact-row{
-  display:flex;align-items:center;gap:24px;
-  font-size:0.78rem;color:var(--muted);
-}
+.hero-contact-row{display:flex;align-items:center;gap:24px;font-size:0.78rem;color:var(--muted)}
 .hero-arrows{display:flex;gap:3px}
-.hero-arrows span{
-  display:inline-block;width:14px;height:14px;
-  border-right:2px solid var(--green);border-bottom:2px solid var(--green);
-  transform:rotate(-45deg);margin-top:3px;
-}
-/* photo side */
+.hero-arrows span{display:inline-block;width:14px;height:14px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg);margin-top:3px}
 .hero-right{position:relative;display:flex;align-items:center;justify-content:center}
-.hero-photo-wrap{
-  width:300px;height:300px;border-radius:50%;
-  border:2px solid #222;overflow:hidden;
-  position:relative;
-  background:#181818;
-  flex-shrink:0;
-}
+.hero-photo-wrap{width:300px;height:300px;border-radius:50%;border:2px solid #222;overflow:hidden;position:relative;background:#181818;flex-shrink:0}
 .hero-photo-wrap img{width:100%;height:100%;object-fit:cover}
-.photo-placeholder{
-  width:100%;height:100%;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-serif);font-size:5rem;
-  color:#333;
-}
-.badge-exp{
-  position:absolute;top:20px;left:-20px;
-  background:var(--green);color:#000;
-  border-radius:50%;width:72px;height:72px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-weight:800;font-size:1rem;line-height:1;
-}
+.photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:5rem;color:#333}
+.badge-exp{position:absolute;top:20px;left:-20px;background:var(--green);color:#000;border-radius:50%;width:72px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1rem;line-height:1}
 .badge-exp small{font-size:0.55rem;font-weight:600;letter-spacing:.03em}
-.deco-diamond{
-  position:absolute;
-  width:10px;height:10px;
-  border:1.5px solid #444;
-  transform:rotate(45deg);
-}
-.d1{top:10px;right:60px}
-.d2{bottom:50px;left:-30px}
+.deco-diamond{position:absolute;width:10px;height:10px;border:1.5px solid #444;transform:rotate(45deg)}
+.d1{top:10px;right:60px}.d2{bottom:50px;left:-30px}
 .deco-dot{width:6px;height:6px;border-radius:50%;background:#333;position:absolute}
-.dd1{top:60px;left:10px}
-.dd2{bottom:20px;right:20px;background:var(--green)}
-.deco-cross{position:absolute;color:#333;font-size:1.2rem}
-.dc1{right:-10px;bottom:80px}
-
-/* stats bar */
-.hero-stats{
-  display:flex;align-items:center;gap:32px;
-  margin-top:48px;
-  padding-top:28px;
-  border-top:1px solid var(--border);
-  position:relative;z-index:1;
-  max-width:1200px;margin:48px auto 0;width:100%;
-}
+.dd1{top:60px;left:10px}.dd2{bottom:20px;right:20px;background:var(--green)}
+.deco-cross{position:absolute;color:#333;font-size:1.2rem}.dc1{right:-10px;bottom:80px}
+.hero-stats{display:flex;align-items:center;gap:32px;margin-top:48px;padding-top:28px;border-top:1px solid var(--border);position:relative;z-index:1;max-width:1200px;margin:48px auto 0;width:100%}
 .hstat{text-align:center}
 .hstat .n{font-family:var(--font-serif);font-size:1.5rem;color:var(--green)}
 .hstat .l{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
 .hstat-sep{color:#333;font-size:1.2rem}
 
-/* ── WHO I AM ── */
-#about{
-  padding:100px 48px;
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:80px;align-items:center;
-  max-width:1200px;margin:0 auto;
-}
-.about-photo{
-  position:relative;
-}
-.about-photo-img{
-  width:100%;aspect-ratio:3/4;
-  background:#111;
-  border-radius:8px;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
+/* ABOUT */
+#about{padding:100px 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+.about-photo{position:relative}
+.about-photo-img{width:100%;aspect-ratio:3/4;background:#111;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .about-photo-img img{width:100%;height:100%;object-fit:cover}
-.about-photo-placeholder{
-  font-family:var(--font-serif);font-size:6rem;color:#222;
-}
-.about-right{}
-.about-script{
-  font-family:var(--font-script);
-  font-style:italic;
-  font-size:clamp(2.5rem,4vw,3.5rem);
-  color:#333;
-  line-height:1;
-  margin-bottom:-16px;
-}
-.about-title{
-  font-family:var(--font-serif);
-  font-size:clamp(2.8rem,5vw,4.5rem);
-  line-height:1;
-  letter-spacing:-2px;
-  margin-bottom:24px;
-}
+.about-photo-placeholder{font-family:var(--font-serif);font-size:6rem;color:#222}
+.about-script{font-family:var(--font-script);font-style:italic;font-size:clamp(2.5rem,4vw,3.5rem);color:#333;line-height:1;margin-bottom:-16px}
+.about-title{font-family:var(--font-serif);font-size:clamp(2.8rem,5vw,4.5rem);line-height:1;letter-spacing:-2px;margin-bottom:24px}
 .about-role-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.role-pill{
-  font-size:0.7rem;font-weight:600;letter-spacing:.06em;
-  padding:4px 12px;border-radius:3px;border:1px solid #333;color:var(--muted);
-  text-transform:uppercase;
-}
+.role-pill{font-size:0.7rem;font-weight:600;letter-spacing:.06em;padding:4px 12px;border-radius:3px;border:1px solid #333;color:var(--muted);text-transform:uppercase}
 .role-pill.active{background:var(--green);color:#000;border-color:var(--green)}
 .about-text{font-size:0.88rem;color:var(--muted);line-height:1.8;font-weight:300}
 
-/* ── WHAT I DO ── */
-#skills{
-  padding:100px 48px;
-  max-width:1200px;margin:0 auto;
-}
-.skills-top{
-  display:grid;grid-template-columns:auto 1fr;
-  align-items:end;gap:60px;margin-bottom:60px;
-}
-.skills-script{
-  font-family:var(--font-script);font-style:italic;
-  font-size:clamp(2rem,3vw,2.8rem);color:#333;line-height:1;margin-bottom:-12px;
-}
-.skills-title{
-  font-family:var(--font-serif);
-  font-size:clamp(3rem,6vw,5.5rem);
-  line-height:.95;letter-spacing:-2px;
-}
-.skills-circles{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-}
-.skill-circle-wrap{
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-}
-.skill-circle{
-  width:130px;height:130px;border-radius:50%;
-  border:2px solid #222;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;transition:all .3s;cursor:default;position:relative;overflow:hidden;
-}
-.skill-circle::before{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  background:var(--green);transform:scale(0);
-  transition:transform .4s cubic-bezier(.23,1,.32,1);
-}
+/* SKILLS */
+#skills{padding:100px 48px;max-width:1200px;margin:0 auto}
+.skills-top{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:60px;margin-bottom:60px}
+.skills-script{font-family:var(--font-script);font-style:italic;font-size:clamp(2rem,3vw,2.8rem);color:#333;line-height:1;margin-bottom:-12px}
+.skills-title{font-family:var(--font-serif);font-size:clamp(3rem,6vw,5.5rem);line-height:.95;letter-spacing:-2px}
+.skills-circles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill-circle-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.skill-circle{width:130px;height:130px;border-radius:50%;border:2px solid #222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .3s;cursor:default;position:relative;overflow:hidden}
+.skill-circle::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--green);transform:scale(0);transition:transform .4s cubic-bezier(.23,1,.32,1)}
 .skill-circle:hover::before{transform:scale(1)}
 .skill-circle:hover{border-color:var(--green)}
 .skill-circle:hover .sc-pct,.skill-circle:hover .sc-label{color:#000;position:relative;z-index:1}
 .sc-pct{font-family:var(--font-serif);font-size:1.6rem;color:var(--white);position:relative;z-index:1;transition:color .3s}
 .sc-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center;position:relative;z-index:1;transition:color .3s;max-width:80px}
 
-/* ── SUCCESS STORIES ── */
+/* SUCCESS */
 #success{padding:100px 48px;max-width:1200px;margin:0 auto}
 .success-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px}
-.success-left{}
 .success-awards{display:flex;flex-direction:column;gap:14px}
-.award-box{
-  background:#111;border:1px solid var(--border);
-  border-radius:8px;padding:20px 22px;
-  display:flex;align-items:center;gap:18px;
-  transition:border-color .3s;
-}
+.award-box{background:#111;border:1px solid var(--border);border-radius:8px;padding:20px 22px;display:flex;align-items:center;gap:18px;transition:border-color .3s}
 .award-box:hover{border-color:var(--green)}
 .award-icon-wrap{font-size:1.3rem}
-.award-info{}
 .award-title-text{font-size:0.88rem;font-weight:600;margin-bottom:2px}
 .award-sub-text{font-size:0.72rem;color:var(--muted)}
-.award-num{
-  margin-left:auto;background:var(--green);color:#000;
-  font-family:var(--font-serif);font-size:1.4rem;font-weight:700;
-  padding:8px 16px;border-radius:5px;white-space:nowrap;
-}
-.success-right{}
-.success-script{
-  font-family:var(--font-script);font-style:italic;
-  font-size:clamp(2rem,3vw,2.5rem);color:#333;line-height:1;margin-bottom:-8px;
-}
-.success-title{
-  font-family:var(--font-serif);
-  font-size:clamp(3rem,6vw,5rem);letter-spacing:-2px;line-height:1;margin-bottom:24px;
-}
+.award-num{margin-left:auto;background:var(--green);color:#000;font-family:var(--font-serif);font-size:1.4rem;font-weight:700;padding:8px 16px;border-radius:5px;white-space:nowrap}
+.success-script{font-family:var(--font-script);font-style:italic;font-size:clamp(2rem,3vw,2.5rem);color:#333;line-height:1;margin-bottom:-8px}
+.success-title{font-family:var(--font-serif);font-size:clamp(3rem,6vw,5rem);letter-spacing:-2px;line-height:1;margin-bottom:24px}
 .success-text{font-size:0.88rem;color:var(--muted);line-height:1.8;font-weight:300}
 
-/* ── CLIENTS SAY ── (white card) */
+/* TESTIMONIALS */
 #testimonials{padding:0 48px 100px;max-width:1200px;margin:0 auto}
-.testimonials-card{
-  background:var(--offwhite);border-radius:12px;
-  padding:50px;color:#000;
-  display:grid;grid-template-columns:1fr 1fr;gap:50px;
-  align-items:center;
-}
-.tcard-left{}
-.tcard-script{
-  font-family:var(--font-script);font-style:italic;
-  font-size:clamp(1.8rem,2.5vw,2.2rem);color:#aaa;line-height:1;margin-bottom:-8px;
-}
-.tcard-title{
-  font-family:var(--font-serif);
-  font-size:clamp(2.5rem,4vw,3.5rem);letter-spacing:-1.5px;line-height:1.05;color:#000;margin-bottom:24px;
-}
-.tcard-pill{
-  display:inline-block;background:#000;color:#fff;
-  font-size:0.7rem;font-weight:600;padding:5px 14px;border-radius:40px;
-  letter-spacing:.05em;margin-right:10px;
-}
-.tcard-pill.green{background:var(--green);color:#000}
-.tcard-arrow{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border:1px solid #ddd;border-radius:50%;
-  font-size:1rem;color:#000;cursor:pointer;transition:all .2s;vertical-align:middle;margin-left:8px;
-}
+.testimonials-card{background:var(--offwhite);border-radius:12px;padding:50px;color:#000;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.tcard-script{font-family:var(--font-script);font-style:italic;font-size:clamp(1.8rem,2.5vw,2.2rem);color:#aaa;line-height:1;margin-bottom:-8px}
+.tcard-title{font-family:var(--font-serif);font-size:clamp(2.5rem,4vw,3.5rem);letter-spacing:-1.5px;line-height:1.05;color:#000;margin-bottom:24px}
+.tcard-pill{display:inline-block;background:#000;color:#fff;font-size:0.7rem;font-weight:600;padding:5px 14px;border-radius:40px;letter-spacing:.05em;margin-right:10px}
+.tcard-arrow{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #ddd;border-radius:50%;font-size:1rem;color:#000;cursor:pointer;transition:all .2s;vertical-align:middle;margin-left:8px}
 .tcard-arrow:hover{background:#000;color:#fff;border-color:#000}
-.world-map{
-  margin-top:30px;opacity:.15;
-  font-size:4rem;text-align:left;
-}
-.tcard-right{}
+.world-map{margin-top:30px;opacity:.15;font-size:4rem;text-align:left}
 .testimonial-item{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #e5e5e5}
 .testimonial-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
 .titem-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.titem-avatar{
-  width:44px;height:44px;border-radius:50%;overflow:hidden;
-  background:#ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-serif);font-size:1.1rem;color:#999;
-}
-.titem-avatar img{width:100%;height:100%;object-fit:cover}
+.titem-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1.1rem;color:#999}
 .titem-name{font-size:0.92rem;font-weight:700;color:#000}
-.titem-role-badge{
-  display:inline-block;background:var(--green);color:#000;
-  font-size:0.6rem;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:6px;
-}
+.titem-role-badge{display:inline-block;background:var(--green);color:#000;font-size:0.6rem;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:6px}
 .titem-stars{color:var(--green);font-size:0.75rem;letter-spacing:1px}
 .titem-text{font-size:0.82rem;color:#555;line-height:1.7}
-.customer-row{
-  display:flex;align-items:center;gap:16px;
-  margin-top:24px;
-}
+.customer-row{display:flex;align-items:center;gap:16px;margin-top:24px}
 .customer-avatars{display:flex}
-.customer-avatars .ca{
-  width:32px;height:32px;border-radius:50%;border:2px solid var(--offwhite);
-  background:#ccc;margin-left:-8px;display:flex;align-items:center;justify-content:center;
-  font-size:0.65rem;font-weight:700;color:#666;overflow:hidden;
-}
+.customer-avatars .ca{width:32px;height:32px;border-radius:50%;border:2px solid var(--offwhite);background:#ccc;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:#666}
 .customer-avatars .ca:first-child{margin-left:0}
-.customer-count{
-  font-family:var(--font-serif);font-size:1.6rem;color:#000;
-}
+.customer-count{font-family:var(--font-serif);font-size:1.6rem;color:#000}
 .customer-label{font-size:0.7rem;color:#888;font-style:italic}
 
-/* ── CONTACT ── */
-#contact{
-  padding:100px 48px;
-  max-width:1200px;margin:0 auto;
-}
+/* CONTACT */
+#contact{padding:100px 48px;max-width:1200px;margin:0 auto}
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
-.contact-left{}
 .contact-label{font-size:0.7rem;color:var(--green);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
-.contact-title{
-  font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);
-  letter-spacing:-1px;line-height:1.1;margin-bottom:20px;
-}
+.contact-title{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-1px;line-height:1.1;margin-bottom:20px}
 .contact-sub{font-size:0.88rem;color:var(--muted);line-height:1.8;margin-bottom:36px;font-weight:300}
 .contact-socials{display:flex;flex-direction:column;gap:10px}
-.csocial{
-  display:flex;align-items:center;gap:12px;
-  padding:12px 16px;border:1px solid var(--border);border-radius:6px;
-  font-size:0.82rem;color:var(--muted);transition:all .25s;
-}
+.csocial{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:6px;font-size:0.82rem;color:var(--muted);transition:all .25s}
 .csocial:hover{border-color:var(--green);color:var(--white);transform:translateX(4px)}
 .csocial-icon{font-size:1rem;width:20px;text-align:center}
 .csocial-arrow{margin-left:auto;opacity:.3;transition:opacity .25s}
 .csocial:hover .csocial-arrow{opacity:1}
-.contact-right{}
 .form-field{margin-bottom:18px}
 .f-label{display:block;font-size:0.65rem;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-.f-input,.f-textarea{
-  width:100%;background:#111;border:1px solid var(--border);
-  border-radius:6px;padding:13px 16px;
-  color:var(--white);font-family:var(--font-main);font-size:0.88rem;
-  outline:none;transition:border-color .25s;
-}
+.f-input,.f-textarea{width:100%;background:#111;border:1px solid var(--border);border-radius:6px;padding:13px 16px;color:var(--white);font-family:var(--font-main);font-size:0.88rem;outline:none;transition:border-color .25s}
 .f-input:focus,.f-textarea:focus{border-color:var(--green)}
 .f-input::placeholder,.f-textarea::placeholder{color:#333}
 .f-textarea{height:110px;resize:none}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f-submit{
-  width:100%;background:var(--green);color:#000;
-  border:none;border-radius:6px;padding:14px;
-  font-family:var(--font-main);font-weight:700;font-size:0.9rem;
-  cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;
-}
+.f-submit{width:100%;background:var(--green);color:#000;border:none;border-radius:6px;padding:14px;font-family:var(--font-main);font-weight:700;font-size:0.9rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
 .f-submit:hover{background:#5fffaa;transform:translateY(-2px)}
 
-/* ── FOOTER ── */
-footer{
-  background:var(--black2);border-top:1px solid var(--border);
-  padding:50px 48px 28px;
-}
+/* FOOTER */
+footer{background:var(--black2);border-top:1px solid var(--border);padding:50px 48px 28px}
 .footer-inner{max-width:1200px;margin:0 auto}
-.footer-top{
-  display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;
-  padding-bottom:40px;border-bottom:1px solid var(--border);
-  margin-bottom:28px;
-}
+.footer-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--border);margin-bottom:28px}
 .footer-brand .f-logo{font-family:var(--font-serif);font-size:1.6rem;margin-bottom:14px}
 .footer-brand p{font-size:0.8rem;color:var(--muted);line-height:1.7;max-width:220px;margin-bottom:20px}
-.footer-hire-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--green);color:#000;font-weight:700;font-size:0.78rem;
-  padding:9px 20px;border-radius:4px;border:none;cursor:pointer;transition:all .2s;
-}
+.footer-hire-btn{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#000;font-weight:700;font-size:0.78rem;padding:9px 20px;border-radius:4px;border:none;cursor:pointer;transition:all .2s}
 .footer-hire-btn:hover{background:#5fffaa}
 .footer-col-title{font-size:0.7rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px}
 .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -431,25 +186,18 @@ footer{
 .footer-contact-item{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
 .fc-label{font-size:0.62rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em}
 .fc-value{font-size:0.82rem;color:var(--muted)}
-.footer-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:0.72rem;color:var(--muted2);
-}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;font-size:0.72rem;color:var(--muted2)}
 .footer-bottom span{color:var(--green)}
 
-/* ── REVEAL ── */
+/* REVEAL */
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
 
-/* ── DIVIDER ── */
-.section-divider{
-  height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);
-  max-width:1200px;margin:0 auto;
-}
+/* DIVIDER */
+.section-divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);max-width:1200px;margin:0 auto}
 
-/* ── RESPONSIVE ── */
+/* RESPONSIVE */
 @media(max-width:900px){
   nav{padding:16px 24px}
   .nav-links{display:none;position:fixed;inset:0;background:var(--black);flex-direction:column;align-items:center;justify-content:center;gap:32px;z-index:99}
@@ -458,7 +206,7 @@ footer{
   .nav-mobile-btn{display:block;z-index:100}
   .nav-right{display:none}
   #hero{padding:110px 24px 60px}
-  .hero-inner{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .hero-inner{grid-template-columns:1fr}
   .hero-right{order:-1;justify-content:center}
   .hero-photo-wrap{width:200px;height:200px}
   .badge-exp{width:55px;height:55px;font-size:0.8rem;left:-10px;top:10px}
@@ -480,7 +228,6 @@ footer{
   .f-row{grid-template-columns:1fr}
 }
 @media(max-width:500px){
-  .skills-circles{grid-template-columns:repeat(2,1fr)}
   .hero-btns{flex-direction:column}
   .h-btn-green,.h-btn-outline{width:100%;justify-content:center}
 }
@@ -499,7 +246,7 @@ footer{
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <a href="#contact" class="btn-ghost">Log In</a>
+    <a href="mailto:palmphilip2006@gmail.com" class="btn-ghost">Email Me</a>
     <a href="#contact" class="btn-fill">Hire Me</a>
   </div>
   <button class="nav-mobile-btn" id="navBtn" aria-label="menu">
@@ -507,7 +254,7 @@ footer{
   </button>
 </nav>
 
-<!-- ── HERO ── -->
+<!-- HERO -->
 <section id="hero">
   <div class="hero-inner">
     <div class="hero-left">
@@ -520,15 +267,16 @@ footer{
       </div>
       <div class="hero-contact-row">
         <div class="hero-arrows"><span></span><span></span><span></span></div>
-        <span>philippalm@email.com</span>
+        <a href="mailto:palmphilip2006@gmail.com" style="color:var(--muted)">palmphilip2006@gmail.com</a>
       </div>
     </div>
     <div class="hero-right">
       <div class="hero-photo-wrap">
-        <!-- Replace src with your real photo -->
-        <img src="face 1.jpg" alt="Philip Palm">PP</div>
+        <!-- ✅ YOUR PHOTO: save your image as "face 1.jpg" in the same folder as this file -->
+        <img src="face 1.jpg" alt="Philip Palm" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="photo-placeholder" style="display:none">PP</div>
       </div>
-     
+      <div class="badge-exp">4+<small>Yrs Exp</small></div>
       <div class="deco-diamond d1"></div>
       <div class="deco-diamond d2"></div>
       <div class="deco-dot dd1"></div>
@@ -536,7 +284,6 @@ footer{
       <div class="deco-cross dc1">✕</div>
     </div>
   </div>
-
   <div class="hero-stats">
     <div class="hstat"><div class="n" data-count="12">0</div><div class="l">Projects Done</div></div>
     <div class="hstat-sep">|</div>
@@ -550,12 +297,13 @@ footer{
 
 <div class="section-divider"></div>
 
-<!-- ── WHO I AM ── -->
-<section id="about" style="padding:100px 48px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+<!-- ABOUT -->
+<section id="about">
   <div class="about-photo reveal">
     <div class="about-photo-img">
-      <!-- Replace with real photo -->
-      <img src="face 2.jpg" alt="Philip Palm">PP</div>
+      <!-- ✅ YOUR PHOTO: save your image as "face 2.jpg" in the same folder as this file -->
+      <img src="face 2.jpg" alt="Philip Palm" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="about-photo-placeholder" style="display:none">PP</div>
     </div>
   </div>
   <div class="about-right reveal d2">
@@ -568,17 +316,17 @@ footer{
       <span class="role-pill">IoT Builder</span>
     </div>
     <p class="about-text">
-      Born in Takoradi and based in Greater Accra, I'm an IT student at the University of Mines and Technology. I build clean, functional digital products — from web interfaces to IoT systems. I care about the intersection of engineering and design: making things that work beautifully.
+      Born in Accra and based in Takoradi, I'm an IT student at the University of Mines and Technology. I build clean, functional digital products — from web interfaces to IoT systems. I care about the intersection of engineering and design: making things that work beautifully.
       <br><br>
       Beyond development and design, I'm interested in data analytics, entrepreneurship, and how technology can solve real problems in Ghana and beyond.
     </p>
   </div>
 </section>
 
-<div class="section-divider" style="max-width:1200px"></div>
+<div class="section-divider"></div>
 
-<!-- ── WHAT I DO BEST ── -->
-<section id="skills" style="padding:100px 48px;max-width:1200px;margin:0 auto">
+<!-- SKILLS -->
+<section id="skills">
   <div class="skills-top reveal">
     <div>
       <div class="skills-script">What</div>
@@ -601,10 +349,10 @@ footer{
   </div>
 </section>
 
-<div class="section-divider" style="max-width:1200px"></div>
+<div class="section-divider"></div>
 
-<!-- ── SUCCESS STORIES ── -->
-<section id="success" style="padding:100px 48px;max-width:1200px;margin:0 auto">
+<!-- SUCCESS -->
+<section id="success">
   <div class="success-grid">
     <div class="success-left reveal">
       <div class="success-awards">
@@ -634,10 +382,10 @@ footer{
   </div>
 </section>
 
-<div class="section-divider" style="max-width:1200px"></div>
+<div class="section-divider"></div>
 
-<!-- ── WHAT CLIENTS SAY ── -->
-<section id="testimonials" style="padding:0 48px 100px;max-width:1200px;margin:0 auto">
+<!-- TESTIMONIALS -->
+<section id="testimonials">
   <div class="testimonials-card reveal">
     <div class="tcard-left">
       <div class="tcard-script">What</div>
@@ -680,35 +428,47 @@ footer{
   </div>
 </section>
 
-<!-- ── CONTACT ── -->
 <div class="section-divider"></div>
+
+<!-- CONTACT -->
 <section id="contact">
   <div class="contact-grid">
     <div class="contact-left reveal">
       <div class="contact-label">Get In Touch</div>
       <h2 class="contact-title">Let's work<br>together.</h2>
-      <p class="contact-sub">Open to freelance projects, collaborations, startup ideas, and product design work. Based in Accra, working globally.</p>
+      <p class="contact-sub">Open to freelance projects, collaborations, startup ideas, and product design work. Based in Takoradi, working globally.</p>
       <div class="contact-socials">
+
+        <!-- ✅ EMAIL -->
         <a href="mailto:palmphilip2006@gmail.com" class="csocial">
           <span class="csocial-icon">📧</span> palmphilip2006@gmail.com
           <span class="csocial-arrow">→</span>
         </a>
-        <a href="#" class="csocial">
+
+        <!-- ✅ GITHUB -->
+        <a href="https://github.com/Palm30-stack" target="_blank" rel="noopener" class="csocial">
           <span class="csocial-icon">🐙</span> github.com/Palm30-stack
           <span class="csocial-arrow">→</span>
         </a>
-        <a href="#" class="csocial">
-          <span class="csocial-icon">💼</span> linkedin.com/in/philippalm
+
+        <!-- ✅ LINKEDIN — update "philippalm" to your real LinkedIn username if different -->
+        <a href="https://www.linkedin.com/in/philip-palm-98499a2ab" target="_blank" rel="noopener" class="csocial">
+          <span class="csocial-icon">💼</span> linkedin.com/in/philip-palm
           <span class="csocial-arrow">→</span>
         </a>
-        <a href="#" class="csocial">
+
+        <!-- ✅ BEHANCE -->
+        <a href="https://behance.net/philippalm1" target="_blank" rel="noopener" class="csocial">
           <span class="csocial-icon">🎨</span> behance.net/philippalm1
           <span class="csocial-arrow">→</span>
         </a>
-        <a href="#" class="csocial">
+
+        <!-- ✅ INSTAGRAM -->
+        <a href="https://instagram.com/be_like_palm" target="_blank" rel="noopener" class="csocial">
           <span class="csocial-icon">📸</span> @be_like_palm
           <span class="csocial-arrow">→</span>
         </a>
+
       </div>
     </div>
     <div class="contact-right reveal d2">
@@ -735,13 +495,13 @@ footer{
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
+<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
         <div class="f-logo">Philip Palm</div>
-        <p>Developer &amp; Product Designer based in Accra, Ghana. Building things that work and look great.</p>
+        <p>Developer &amp; Product Designer based in Takoradi, Ghana. Building things that work and look great.</p>
         <a href="#contact" class="footer-hire-btn">Hire Me</a>
       </div>
       <div>
@@ -751,17 +511,18 @@ footer{
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#success">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Contact</div>
         <div class="footer-contact-item">
           <span class="fc-label">Email</span>
-          <span class="fc-value">philippalm@email.com</span>
+          <span class="fc-value">palmphilip2006@gmail.com</span>
         </div>
         <div class="footer-contact-item">
           <span class="fc-label">Location</span>
-          <span class="fc-value">Greater Accra, Ghana 🇬🇭</span>
+          <span class="fc-value">Takoradi, Ghana 🇬🇭</span>
         </div>
         <div class="footer-contact-item">
           <span class="fc-label">Status</span>
@@ -777,18 +538,15 @@ footer{
 </footer>
 
 <script>
-/* NAV */
 const navBtn=document.getElementById('navBtn'),navLinks=document.getElementById('navLinks');
 navBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 
-/* SCROLL REVEAL */
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
 },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-/* COUNTERS */
 function animCount(el){
   const t=parseInt(el.getAttribute('data-count'));
   if(!t)return;
@@ -804,12 +562,10 @@ const cObs=new IntersectionObserver(entries=>{
 },{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
 
-/* NAV SHRINK */
 window.addEventListener('scroll',()=>{
   document.getElementById('navbar').style.padding=window.scrollY>40?'12px 48px':'18px 48px';
 });
 
-/* FORM */
 function submitForm(btn){
   btn.textContent='Sending...';btn.style.opacity='.7';
   setTimeout(()=>{
