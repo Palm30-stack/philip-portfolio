@@ -115,8 +115,8 @@ nav{
 #success{padding:100px 48px;max-width:1200px;margin:0 auto}
 .success-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px}
 .success-awards{display:flex;flex-direction:column;gap:14px}
-.award-box{background:#111;border:1px solid var(--border);border-radius:8px;padding:20px 22px;display:flex;align-items:center;gap:18px;transition:border-color .3s}
-.award-box:hover{border-color:var(--green)}
+.award-box{background:#111;border:1px solid var(--border);border-radius:8px;padding:20px 22px;display:flex;align-items:center;gap:18px;transition:border-color .3s,transform .3s;cursor:pointer}
+.award-box:hover{border-color:var(--green);transform:translateX(4px)}
 .award-icon-wrap{font-size:1.3rem}
 .award-title-text{font-size:0.88rem;font-weight:600;margin-bottom:2px}
 .award-sub-text{font-size:0.72rem;color:var(--muted)}
@@ -356,22 +356,22 @@ footer{background:var(--black2);border-top:1px solid var(--border);padding:50px 
   <div class="success-grid">
     <div class="success-left reveal">
       <div class="success-awards">
-        <div class="award-box">
-          <div class="award-icon-wrap">🏅</div>
+        <a href="work.html#awards" class="award-box">
+          <div class="award-icon-wrap">🏆</div>
           <div class="award-info">
-            <div class="award-title-text">Best UI/UX Design Award</div>
-            <div class="award-sub-text">UMaT Tech Showcase &mdash; learn more →</div>
+            <div class="award-title-text">Best Engineering Notebook</div>
+            <div class="award-sub-text">GRC &apos;25 Engineers League &mdash; learn more →</div>
           </div>
-          <div class="award-num">2024</div>
-        </div>
-        <div class="award-box">
+          <div class="award-num">2025</div>
+        </a>
+        <a href="work.html#projects" class="award-box">
           <div class="award-icon-wrap">🤝</div>
           <div class="award-info">
             <div class="award-title-text">Successful Client Projects</div>
             <div class="award-sub-text">Freelance design &amp; development &mdash; learn more →</div>
           </div>
           <div class="award-num">12+</div>
-        </div>
+        </a>
       </div>
     </div>
     <div class="success-right reveal d2">
